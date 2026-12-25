@@ -1,8 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { CheckCircle2, AlertCircle, X } from 'lucide-react'
 
 export default function Toast({ toast, message, type, onClose }) {
-  const activeToast = toast || (message ? { message, type: type || 'info' } : null)
+  const activeToast = useMemo(
+    () => toast || (message ? { message, type: type || 'info' } : null),
+    [toast, message, type]
+  )
 
   useEffect(() => {
     if (!activeToast) return

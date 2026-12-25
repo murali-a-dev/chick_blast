@@ -1,4 +1,4 @@
-import { Printer, Download } from 'lucide-react'
+import { Printer } from 'lucide-react'
 import { printOrderBill } from '../utils/printBill'
 
 /**

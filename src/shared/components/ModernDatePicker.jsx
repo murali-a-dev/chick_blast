@@ -7,14 +7,16 @@ export default function ModernDatePicker({ value, onChange, label, placeholder =
   const containerRef = useRef(null)
   
   // Internal date tracking
-  const currentDate = value ? moment(value) : moment()
-  const [viewMonth, setViewMonth] = useState(currentDate.clone())
+  const [viewMonth, setViewMonth] = useState(() => (value ? moment(value) : moment()))
 
-  useEffect(() => {
-    if (value) {
-      setViewMonth(moment(value))
-    }
-  }, [value])
+  const toggleOpen = () => {
+    setIsOpen((prev) => {
+      if (!prev && value) {
+        setViewMonth(moment(value))
+      }
+      return !prev
+    })
+  }
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -58,7 +60,7 @@ export default function ModernDatePicker({ value, onChange, label, placeholder =
       {label && <label className="text-xs font-semibold text-gray-500 uppercase block mb-1">{label}</label>}
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={toggleOpen}
         className="w-full flex items-center justify-between gap-3 px-4 py-2.5 bg-white/90 hover:bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow transition-all text-sm font-medium text-gray-800 cursor-pointer"
       >
         <div className="flex items-center gap-2.5">

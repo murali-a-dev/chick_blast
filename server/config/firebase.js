@@ -1,24 +1,21 @@
-import dotenv from 'dotenv'
 import { initializeApp, cert, getApps } from 'firebase-admin/app'
 import { getFirestore, FieldValue } from 'firebase-admin/firestore'
 import admin from 'firebase-admin'
-
-dotenv.config()
+import { env } from './env.js'
 
 let db = null
 
 export function initFirebase() {
   if (db) return db
 
-  const projectId = process.env.FIREBASE_PROJECT_ID
-  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL
-  let privateKey = process.env.FIREBASE_PRIVATE_KEY
+  const projectId = env.FIREBASE_PROJECT_ID
+  let privateKey = env.FIREBASE_PRIVATE_KEY
   if (privateKey) {
     privateKey = privateKey.trim().replace(/^["']|["']$/g, '').replace(/\\n/g, '\n')
   }
 
-  if (!projectId || !clientEmail || !privateKey) {
-    console.warn('Firebase credentials missing — using mock mode for development')
+  if (!projectId || !env.FIREBASE_CLIENT_EMAIL || !privateKey) {
+    console.warn('Firebase credentials missing — using in-memory mode for development')
     return null
   }
 
@@ -28,7 +25,7 @@ export function initFirebase() {
       initializeApp({
         credential: cert({
           projectId,
-          clientEmail,
+          clientEmail: env.FIREBASE_CLIENT_EMAIL,
           privateKey,
         }),
       })
